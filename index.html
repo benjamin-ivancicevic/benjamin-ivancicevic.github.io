@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="de" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamin Ivancicevic – Portfolio | Softwareentwicklung & AI-native Engineering</title>
+    <meta name="description" content="Developer Portfolio von Benjamin Ivancicevic – Wirtschaftsinformatik-Student (TH Rosenheim) mit Fokus auf Webentwicklung, .NET-Architektur & AI-native Software Engineering.">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        aurora: {
+                            bg: '#070d17',
+                            surface: '#0c1424',
+                            card: '#111c30',
+                            cyan: '#0ea5e9',
+                            emerald: '#10b981',
+                            violet: '#8b5cf6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Aurora Borealis Ambient Background Glows */
+        .aurora-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .dark .aurora-glow::before {
+            content: "";
+            position: absolute;
+            top: -15%;
+            left: 10%;
+            width: 55vw;
+            height: 45vh;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 72%);
+            filter: blur(60px);
+        }
+        .dark .aurora-glow::after {
+            content: "";
+            position: absolute;
+            bottom: -10%;
+            right: 5%;
+            width: 50vw;
+            height: 45vh;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(14, 165, 233, 0.06) 50%, transparent 72%);
+            filter: blur(70px);
+        }
+        html:not(.dark) .aurora-glow::before {
+            content: "";
+            position: absolute;
+            top: -15%;
+            left: 10%;
+            width: 55vw;
+            height: 45vh;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.10) 0%, rgba(16, 185, 129, 0.07) 45%, transparent 72%);
+            filter: blur(60px);
+        }
+
+        /* Subtle card hover elevation */
+        .project-card {
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Modal transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(12px) scale(0.98);
+            transition: transform 0.22s ease;
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Custom sleek scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        html:not(.dark) ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-aurora-bg dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 transition-colors duration-200">
+
+    <!-- Ambient Background -->
+    <div class="aurora-glow" aria-hidden="true"></div>
+
+    <!-- 1. Sticky Top Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-aurora-bg/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-400 to-emerald-400 shadow-[0_0_10px_rgba(14,165,233,0.6)] group-hover:scale-110 transition-transform"></span>
+                <span class="font-bold tracking-tight text-slate-900 dark:text-white text-base sm:text-lg">B. Ivancicevic</span>
+                <span class="hidden sm:inline-block font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-aurora-card text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">~/dev</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Hauptnavigation">
+                <a href="#projekte" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Projekte</a>
+                <a href="#workflow" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">AI-Workflow</a>
+                <a href="#skills" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Tech-Stack</a>
+                <a href="#studium" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Studium</a>
+                <a href="#kontakt" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Kontakt</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2.5">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" type="button" aria-label="Farbschema wechseln" title="Dark / Light Mode umschalten"
+                    class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-aurora-card dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 transition-colors">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- GitHub Link -->
+                <a href="https://github.com/benjamin-ivancicevic" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">GitHub</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" type="button" aria-label="Menü öffnen"
+                    class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-aurora-card border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-aurora-surface/95 px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#projekte" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-aurora-card">Projekte</a>
+            <a href="#workflow" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-aurora-card">AI-Workflow</a>
+            <a href="#skills" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-aurora-card">Tech-Stack</a>
+            <a href="#studium" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-aurora-card">Studium</a>
+            <a href="#kontakt" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-aurora-card">Kontakt</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 2. Hero Section -->
+        <section class="pt-14 pb-16 sm:pt-20 sm:pb-24">
+            <div class="max-w-3xl">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Verfügbar als Werkstudent · Raum München / Hybrid / Remote
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                    Benjamin Ivancicevic
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="mt-4 text-lg sm:text-xl font-semibold bg-gradient-to-r from-sky-500 via-emerald-500 to-violet-500 dark:from-sky-400 dark:via-emerald-400 dark:to-violet-400 bg-clip-text text-transparent">
+                    Wirtschaftsinformatik-Student (TH Rosenheim) mit Fokus auf Webentwicklung, .NET-Architektur &amp; AI-native Software Engineering.
+                </p>
+
+                <!-- Authentic Intro -->
+                <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                    Ich verbinde saubere objektorientierte Grundlagen mit modernen KI-gestützten Entwicklungsworkflows, um aus realen Alltags- und Fachproblemen funktionierende Web-Anwendungen zu bauen. Dabei lege ich Wert auf klare Schnittstellen, verständliche Architektur und kritisches Prüfen im Live-Betrieb.
+                </p>
+
+                <!-- CTAs -->
+                <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                    <a href="#projekte"
+                        class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 shadow-lg shadow-sky-500/20 transition-all">
+                        Projekte entdecken
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/benjamin-ivancicevic" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base bg-white dark:bg-aurora-card text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 hover:border-sky-500/50 transition-colors">
+                        GitHub Profil
+                        <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Compact 3-Stat Highlight Bar -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="rounded-2xl p-5 bg-white/80 dark:bg-aurora-card/80 backdrop-blur border border-slate-200 dark:border-slate-800">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-sky-600 dark:text-sky-400">1,0</div>
+                    <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Object-Oriented Software Development</div>
+                    <div class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">TH Rosenheim · Aktueller Schnitt 2,4 (3. Sem.)</div>
+                </div>
+                <div class="rounded-2xl p-5 bg-white/80 dark:bg-aurora-card/80 backdrop-blur border border-slate-200 dark:border-slate-800">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">4 Projekte</div>
+                    <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Praxisnahe Software &amp; Architektur</div>
+                    <div class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Von .NET-3-Schichten-Architektur bis Live-PWAs</div>
+                </div>
+                <div class="rounded-2xl p-5 bg-white/80 dark:bg-aurora-card/80 backdrop-blur border border-slate-200 dark:border-slate-800">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-violet-600 dark:text-violet-400">AI-Native</div>
+                    <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Strukturierter KI-Workflow</div>
+                    <div class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Orchestrierung, CLI-Agents &amp; kritisches Security-Testing</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Projekte Section -->
+        <section id="projekte" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">Portfolio</span>
+                    <h2 class="mt-1 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Ausgewählte Projekte</h2>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-xl text-sm sm:text-base">
+                        Klicke auf <span class="font-semibold text-slate-800 dark:text-slate-200">Details &amp; Architektur</span>, um Einblicke in Schichtenmodelle, Datenstrukturen und App-Vorschauen zu erhalten.
+                    </p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Projektfilter">
+                    <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-500 text-white shadow-sm">
+                        Alle
+                    </button>
+                    <button type="button" data-filter="dotnet" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-aurora-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50">
+                        .NET &amp; Architektur
+                    </button>
+                    <button type="button" data-filter="pwa" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-aurora-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50">
+                        AI-native PWAs
+                    </button>
+                    <button type="button" data-filter="frontend" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-aurora-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50">
+                        Frontend &amp; E-Commerce
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2-Column Project Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="projectsGrid">
+
+                <!-- Project 1: Companio -->
+                <article data-category="dotnet" class="project-card flex flex-col justify-between rounded-2xl p-6 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm dark:shadow-none">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">
+                                Spezifikation fertig · Implementierung startet
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Studienprojekt · WiSe 2026/27</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Companio – Gamifizierte Lern-WebApp</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Gamifizierte Lern-WebApp für Studierende: Ein virtueller Pixel-Dino sammelt durch echte Lern-Uploads XP, inklusive Lerngruppen und Peer-Review-Tribunal gegen Spam.
+                        </p>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">C#</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">ASP.NET Core Blazor</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">EF Core</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/80">PostgreSQL</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">Docker</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">xUnit &amp; Testcontainers</span>
+                        </div>
+
+                        <!-- Highlights -->
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-500 mt-1">▹</span>
+                                <span><strong class="text-slate-800 dark:text-slate-100">Eigene Rolle (3er-Team):</strong> Verantwortung für den gesamten Anwendungskern (Geschäftslogik, Schnittstellen &amp; DTOs, Spielregeln, Fütterungs-/Tribunal-Orchestrierung, Lerngruppen).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-500 mt-1">▹</span>
+                                <span>Zyklenfreie 3-Schichten-Architektur mit Repository-Pattern, <code class="font-mono text-xs text-sky-600 dark:text-sky-300">IUnitOfWork</code> und Dependency Injection.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-500 mt-1">▹</span>
+                                <span>Security- &amp; Testkonzept: SHA-256-Duplikaterkennung, File-Header-Prüfung, Concurrency-Tokens, XSS-Schutz &amp; Integrationstests via Testcontainers.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-3">
+                        <button type="button" data-modal="companio"
+                            class="open-modal-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 border border-sky-500/25 transition-colors">
+                            Details &amp; Architektur
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: Office Energy -->
+                <article data-category="pwa" class="project-card flex flex-col justify-between rounded-2xl p-6 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-sm dark:shadow-none">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                Live (Private Instanz)
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Produktivitäts- &amp; Motivations-PWA</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Office Energy</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Dual-Modus-WebApp für gesunde Büro-Routinen (Arbeitstag) und gamifiziertes Lernen (Lerntag) mit Pomodoro-Timer, Münz-/Gutscheinsystem und dekorierbarem 16-Felder-Pastell-Garten.
+                        </p>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">React</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">TypeScript</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/80">Supabase</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">Web Push API</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">Vercel</span>
+                        </div>
+
+                        <!-- Highlights -->
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-500 mt-1">▹</span>
+                                <span><strong class="text-slate-800 dark:text-slate-100">Arbeitstag-Modus:</strong> Wasser-Tracker mit Tagesziel, Sitz-/Steh-Erinnerungen (höhenverstellbarer Schreibtisch), Schlafenszeit-Planer &amp; Wochenrückblick.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-500 mt-1">▹</span>
+                                <span><strong class="text-slate-800 dark:text-slate-100">Lerntag-Modus:</strong> Konfigurierbarer Pomodoro-Timer, Belohnungs-Münzen, Partner-Gutscheine und interaktiver 16-Plätze-Pastell-Garten.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-500 mt-1">▹</span>
+                                <span>Cloud-Sync via Supabase, Web-Push-Benachrichtigungen, automatischer Tages-Reset sowie Theme-Umschalter (Aurora Borealis &amp; Hell/Rosa).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-3">
+                        <button type="button" data-modal="office-energy"
+                            class="open-modal-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 border border-emerald-500/25 transition-colors">
+                            Details &amp; Vorschau
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3: Couple Hub -->
+                <article data-category="pwa" class="project-card flex flex-col justify-between rounded-2xl p-6 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800 hover:border-violet-500/50 shadow-sm dark:shadow-none">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                Live (Private Instanz)
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Alltags- &amp; Haushalts-PWA</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Couple Hub</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Gemeinsame Alltags-App zur Koordination von Terminen, Aufgaben, Einkäufen, Wochen-Essensplanung und Haushaltsfinanzen in einer mobilen Oberfläche.
+                        </p>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">React</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">TypeScript</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/80">Supabase</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">Web Push API</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">Vercel</span>
+                        </div>
+
+                        <!-- Highlights -->
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="text-violet-500 mt-1">▹</span>
+                                <span><strong class="text-slate-800 dark:text-slate-100">5 integrierte Module:</strong> Mehrtägiger Kalender mit Personenfilter, gemeinsame/individuelle To-Dos, Echtzeit-Einkaufsliste mit Schnell-Auswahl &amp; Kategorien.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-violet-500 mt-1">▹</span>
+                                <span><strong class="text-slate-800 dark:text-slate-100">Intelligenter Essensplan:</strong> Rezeptbibliothek mit direkter Übernahme der Zutaten in die Einkaufsliste.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-violet-500 mt-1">▹</span>
+                                <span>Finanzen-Tab für Einnahmen, Fixkosten &amp; Budgetplanung; geschützte Authentifizierung (geschlossene Registrierung) &amp; Web Push.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-3">
+                        <button type="button" data-modal="couple-hub"
+                            class="open-modal-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 border border-violet-500/25 transition-colors">
+                            Details &amp; Vorschau
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4: FRUGA Getränke-Liefershop -->
+                <article data-category="frontend" class="project-card flex flex-col justify-between rounded-2xl p-6 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 shadow-sm dark:shadow-none">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                                Live-Demo &amp; Open Source
+                            </span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">E-Commerce Webprojekt · 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">FRUGA Getränke-Liefershop</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Eigenständig entwickelter, responsiver Getränke-Onlineshop für einen lokalen Händler in Rosenheim mit dynamischer Produktstruktur, Pfandlogik und Bestell-Backend.
+                        </p>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">HTML5</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700/80">CSS3</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/80">Vanilla JavaScript</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">Fetch API</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">LocalStorage</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">E-Mail-Backend</span>
+                        </div>
+
+                        <!-- Highlights -->
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-500 mt-1">▹</span>
+                                <span>Asynchrones Laden von Produktdaten (JSON / Fetch API), Echtzeit-Suche &amp; Filter, persistenter Warenkorb inkl. Pfandberechnung.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-500 mt-1">▹</span>
+                                <span>Fokus auf Mobile-First-Design, Barrierefreiheit für eine breite Zielgruppe und saubere Code-Struktur ohne Framework-Overhead.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-500 mt-1">▹</span>
+                                <span>Erweiterung um ein Backend zum automatisierten Versand von Bestellbestätigungen an Kunden und Inhaber.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2.5">
+                        <a href="https://benjamin-ivancicevic.github.io/FRUGA-Webshop/index.html" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-white hover:bg-sky-400 transition-colors">
+                            Live-Demo
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                        <a href="https://github.com/benjamin-ivancicevic/FRUGA-Webshop" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition-colors">
+                            GitHub
+                        </a>
+                        <button type="button" data-modal="fruga"
+                            class="open-modal-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 transition-colors">
+                            Details
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 4. AI-native Arbeitsweise Section -->
+        <section id="workflow" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-2xl mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Methodik</span>
+                <h2 class="mt-1 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">AI-native Arbeitsweise</h2>
+                <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                    KI ersetzt kein Systemverständnis – sie beschleunigt gute Architektur. So setze ich KI-Tools strukturiert in meinen Projekten ein:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rounded-2xl p-5 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400 font-mono font-bold text-sm mb-4">01</div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base">Architektur &amp; Orchestrierung</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Einsatz von Gemini als Denk- und Architekturpartner für Datenmodelle, Schnittstellen und Edge-Cases vor der ersten Codezeile.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl p-5 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-mono font-bold text-sm mb-4">02</div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base">Agentische Entwicklung</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Produktive Umsetzung mit CLI-Coding-Agenten (Antigravity CLI), sauberem Kontext-Management (AI Brains) und MCP-Workflows.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl p-5 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                    <div class="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 font-mono font-bold text-sm mb-4">03</div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base">Kritisches Prüfen &amp; Security</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        KI-Ergebnisse werden nicht blind übernommen – Prüfung der Kernlogik, lokales &amp; Live-Testing (Desktop + Mobile) sowie Sicherheits-Checks (Auth, Validierung, XSS).
+                    </p>
+                </div>
+
+                <div class="rounded-2xl p-5 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400 font-mono font-bold text-sm mb-4">04</div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base">Business- &amp; Prozessverständnis</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Durch Wirtschaftsinformatik und Business Process Management werden Features immer aus Nutzer- und Prozesssicht gedacht.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Tech-Stack & Studium Section -->
+        <section id="skills" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Left: Categorized Skills -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">Kompetenzen</span>
+                        <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Tech-Stack</h2>
+                        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Ehrliche Einschätzung meines aktuellen Stands aus Studium und Praxisprojekten.</p>
+                    </div>
+
+                    <!-- Programmierung -->
+                    <div class="rounded-2xl p-5 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800 space-y-3.5">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">Programmierung</h3>
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+                                <div>
+                                    <div class="font-semibold text-sm text-slate-900 dark:text-white">Java</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">OOP, Datenstrukturen, Algorithmen (Hochschulmodule)</div>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Vertieft</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+                                <div>
+                                    <div class="font-semibold text-sm text-slate-900 dark:text-white">HTML5, CSS3 &amp; JavaScript</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">DOM, Fetch API, LocalStorage, Mobile-First</div>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Solide Grundlagen</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+                                <div>
+                                    <div class="font-semibold text-sm text-slate-900 dark:text-white">C# / .NET</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Dependency Injection, Interfaces, ASP.NET Core Blazor, EF Core</div>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-aurora-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Grundkenntnisse</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-semibold text-sm text-slate-900 dark:text-white">TypeScript &amp; React</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Eingesetzt in Office Energy &amp; Couple Hub</div>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">Projektpraxis (KI-Workflow)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daten & Infrastruktur -->
+                    <div class="rounded-2xl p-5 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">Daten &amp; Infrastruktur</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">SQL &amp; ER-Modellierung (Normalisierung, Joins)</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">PostgreSQL</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">Supabase</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">Docker (Grundkonzepte)</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">Git &amp; GitHub</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">Terminal / CLI</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">Vercel</span>
+                        </div>
+                    </div>
+
+                    <!-- Methoden & KI -->
+                    <div class="rounded-2xl p-5 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">Methoden &amp; KI</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-500/20">3-Schichten-Architektur</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-500/20">Business Process Management</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border border-emerald-500/20">AI-native Development (Gemini, CLI-Agents, MCPs)</span>
+                            <span class="text-xs font-medium px-3 py-1.5 rounded-xl bg-violet-500/10 text-violet-800 dark:text-violet-200 border border-violet-500/20">xUnit / Teststrategie</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Studium & Leistungsübersicht -->
+                <div id="studium" class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Akademischer Hintergrund</span>
+                        <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Studium</h2>
+                        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Aktueller Leistungsstand an der Technischen Hochschule Rosenheim.</p>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-white dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">B.Sc. Wirtschaftsinformatik</h3>
+                                <p class="text-sm text-sky-600 dark:text-sky-400 font-medium">Technische Hochschule Rosenheim</p>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-aurora-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
+                                seit 10/2025
+                            </span>
+                        </div>
+
+                        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+                            <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-aurora-surface border border-slate-200/80 dark:border-slate-800">
+                                <div class="font-mono text-lg font-bold text-slate-900 dark:text-white">3.</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Semester</div>
+                            </div>
+                            <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-aurora-surface border border-slate-200/80 dark:border-slate-800">
+                                <div class="font-mono text-lg font-bold text-slate-900 dark:text-white">54</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">ECTS</div>
+                            </div>
+                            <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-aurora-surface border border-slate-200/80 dark:border-slate-800">
+                                <div class="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">2,4</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Schnitt</div>
+                            </div>
+                        </div>
+
+                        <!-- Highlighted Module Grades Table -->
+                        <div class="mt-6">
+                            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-3">Ausgewählte Modulleistungen</h4>
+                            <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+                                <table class="w-full text-sm text-left">
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                        <tr class="bg-emerald-500/5">
+                                            <td class="py-2.5 px-3.5 font-medium text-slate-900 dark:text-white">Object-Oriented Software Development</td>
+                                            <td class="py-2.5 px-3.5 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">1,0</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 px-3.5 text-slate-700 dark:text-slate-300">Wirtschaftsmathematik</td>
+                                            <td class="py-2.5 px-3.5 text-right font-mono font-semibold text-sky-600 dark:text-sky-400">1,7</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 px-3.5 text-slate-700 dark:text-slate-300">Software Development Basics</td>
+                                            <td class="py-2.5 px-3.5 text-right font-mono font-semibold text-sky-600 dark:text-sky-400">2,0</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 px-3.5 text-slate-700 dark:text-slate-300">Business Process Management</td>
+                                            <td class="py-2.5 px-3.5 text-right font-mono font-semibold text-slate-700 dark:text-slate-300">2,3</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 px-3.5 text-slate-700 dark:text-slate-300">Grundlagen der BWL &amp; Financial Accounting</td>
+                                            <td class="py-2.5 px-3.5 text-right font-mono font-semibold text-slate-700 dark:text-slate-300">je 2,3</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">
+                            Sprachen: Deutsch (Muttersprache) · Englisch (B2+) · Bosnisch (C1)
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. Kontakt & Footer -->
+        <section id="kontakt" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-slate-900 via-aurora-surface to-slate-900 dark:from-aurora-card dark:via-aurora-surface dark:to-aurora-card border border-slate-800 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.18),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.14),transparent_55%)] pointer-events-none"></div>
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 font-semibold">Kontakt</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                        Interesse an einer Zusammenarbeit als Werkstudent?
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-slate-300">
+                        Ich freue mich über ein kurzes Gespräch zu Werkstudentenstellen im Bereich .NET-Entwicklung, AI-native Software Engineering oder Web &amp; Automatisierung – im Raum München, hybrid oder remote.
+                    </p>
+                    <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+                        <a href="mailto:bivancicevic@gmail.com"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 shadow-lg shadow-sky-500/20 transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            E-Mail senden
+                        </a>
+                        <a href="https://github.com/benjamin-ivancicevic" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm sm:text-base text-slate-100 bg-white/10 hover:bg-white/15 border border-white/15 transition-colors">
+                            GitHub ansehen
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>&copy; 2026 Benjamin Ivancicevic · Rosenheim</p>
+            <p class="font-mono text-xs">Erstellt für GitHub Pages · Keine Tracker/Cookies</p>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-panel w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-aurora-card/80">
+                <div>
+                    <span id="modalBadge" class="font-mono text-[11px] uppercase tracking-wider font-semibold text-sky-600 dark:text-sky-400"></span>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" aria-label="Dialog schließen"
+                    class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div id="modalBody" class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700 dark:text-slate-300">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Dark / Light Mode Toggle (Default: Dark)
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+            } else {
+                htmlEl.classList.add('dark');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = htmlEl.classList.toggle('dark');
+                localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+            });
+
+            // 2. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 3. Project Category Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('#projectsGrid article');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-sky-500', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'dark:bg-aurora-card', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    btn.classList.add('active', 'bg-sky-500', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'dark:bg-aurora-card', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+
+                    projectCards.forEach(card => {
+                        const cat = card.getAttribute('data-category');
+                        if (filter === 'all' || cat === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. Helper for Phone Mockup with graceful CSS fallback when /assets/*.jpg is not yet uploaded
+            function renderPhonePreview({ title, filename, fallbackHtml }) {
+                return `
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-[230px] rounded-[26px] p-2 bg-slate-900 border-2 border-slate-700 shadow-lg">
+                            <div class="w-14 h-1.5 bg-slate-800 rounded-full mx-auto mb-2"></div>
+                            <div class="relative rounded-[18px] overflow-hidden bg-[#0a1322] aspect-[9/16] flex flex-col">
+                                <img src="assets/${filename}" alt="${title}"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div style="display:none;" class="w-full h-full flex-col justify-between p-3 text-left text-[11px] text-slate-200 bg-gradient-to-b from-[#0d192d] to-[#08101e]">
+                                    ${fallbackHtml}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-2.5 text-center">
+                            <div class="text-xs font-semibold text-slate-900 dark:text-white">${title}</div>
+                            <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">assets/${filename}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 5. Modal Content Definitions
+            const modalData = {
+                companio: {
+                    badge: '.NET & Architektur · Studienprojekt WiSe 2026/27',
+                    title: 'Companio – 3-Schichten-Architektur & Datenmodell',
+                    body: `
+                        <p class="leading-relaxed">
+                            Companio motiviert Studierende zum regelmäßigen Lernen: Ein virtuelles Pixel-Gotchi wird alle 4 Stunden mit echten Lern-Dateien (<code class="font-mono text-xs">.pdf, .txt, .md, .cs, .java, .py</code>) gefüttert, sammelt XP und entwickelt sich weiter. Ein Peer-Review-Tribunal verhindert Spam-Uploads.
+                        </p>
+
+                        <!-- Interactive 3-Layer Architecture Diagram -->
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-base">3-Schichten-Architektur (Zyklenfrei)</h4>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Benjamins Verantwortung (Anwendungskern)
+                                </span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <!-- Layer 1 -->
+                                <div class="rounded-xl p-4 bg-slate-50 dark:bg-aurora-card border border-slate-200 dark:border-slate-700/80">
+                                    <div class="font-mono text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-2">1. Präsentationsschicht (Blazor Interactive Server)</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                        <div class="p-2.5 rounded-lg bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-800">Razor-Komponenten (Masken 3.1–3.6)</div>
+                                        <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-900 dark:text-emerald-200 font-medium">ProtectedLocalStorage (Schlüssel-Handling)</div>
+                                        <div class="p-2.5 rounded-lg bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-800">Download-Endpunkt <span class="font-mono">GET /dateien/{id}</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center font-mono text-xs text-slate-400">↓ Aufruf ausschließlich über Service-Schnittstellen &amp; DTOs (nie fremde geheime IDs) ↓</div>
+
+                                <!-- Layer 2 -->
+                                <div class="rounded-xl p-4 bg-emerald-500/5 dark:bg-emerald-950/20 border-2 border-emerald-500/35">
+                                    <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">2. Anwendungskern (7 Fachkomponenten · Dependency Injection)</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                                        <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-950 dark:text-emerald-100">
+                                            <div class="font-bold">Spielregeln ★</div>
+                                            <div class="font-mono text-[10px] opacity-80">IZustandsRechner</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-950 dark:text-emerald-100">
+                                            <div class="font-bold">Fuetterung ★</div>
+                                            <div class="font-mono text-[10px] opacity-80">IFuetterungsService</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-950 dark:text-emerald-100">
+                                            <div class="font-bold">Tribunal ★</div>
+                                            <div class="font-mono text-[10px] opacity-80">ITribunalService</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-950 dark:text-emerald-100">
+                                            <div class="font-bold">GruppenVerwaltung ★</div>
+                                            <div class="font-mono text-[10px] opacity-80">IGruppenService</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-950 dark:text-emerald-100">
+                                            <div class="font-bold">GotchiVerwaltung ★</div>
+                                            <div class="font-mono text-[10px] opacity-80">IGotchiService (Kern)</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-800">
+                                            <div class="font-semibold">UploadVerwaltung</div>
+                                            <div class="font-mono text-[10px] text-slate-500">IUploadVerwaltung</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-800">
+                                            <div class="font-semibold">Wiese (Read-Only)</div>
+                                            <div class="font-mono text-[10px] text-slate-500">IWieseService</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-slate-100 dark:bg-aurora-card border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-center text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                                            ★ = Benjamins Module
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center font-mono text-xs text-slate-400">↓ Exklusiver Repository-Zugriff (Information Hiding) + atomare Transaktionen (IUnitOfWork) ↓</div>
+
+                                <!-- Layer 3 -->
+                                <div class="rounded-xl p-4 bg-slate-50 dark:bg-aurora-card border border-slate-200 dark:border-slate-700/80">
+                                    <div class="font-mono text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-2">3. Datenzugriffsschicht (EF Core + Npgsql + Docker)</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                        <div class="p-2.5 rounded-lg bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-800">4 Fach-Repositories &amp; <span class="font-mono">CompanioDbContext</span></div>
+                                        <div class="p-2.5 rounded-lg bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-800">PostgreSQL (lokal im Docker-Container)</div>
+                                        <div class="p-2.5 rounded-lg bg-white dark:bg-aurora-surface border border-slate-200 dark:border-slate-800">Lokaler Dateispeicher (außerhalb <span class="font-mono">wwwroot</span>)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Model & Test Strategy -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="rounded-xl p-4 bg-slate-50 dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-2">Fachliches Datenmodell (7 Entitäten)</h4>
+                                <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                    <strong class="text-slate-800 dark:text-slate-100">Gotchi</strong> (1:n) <strong class="text-slate-800 dark:text-slate-100">Upload</strong> (SHA-256 Hash), <strong class="text-slate-800 dark:text-slate-100">CheatVote</strong> (Composite PK), <strong class="text-slate-800 dark:text-slate-100">TribunalUrteil</strong> (1:0..1), <strong class="text-slate-800 dark:text-slate-100">XpEreignis</strong> (Audit-Log) sowie <strong class="text-slate-800 dark:text-slate-100">Lerngruppe</strong> &amp; <strong class="text-slate-800 dark:text-slate-100">GruppenMitgliedschaft</strong> (n:m).
+                                </p>
+                            </div>
+                            <div class="rounded-xl p-4 bg-slate-50 dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-2">xUnit- &amp; Testcontainers-Strategie</h4>
+                                <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                    Unit-Tests für alle Schwellenwerte der Spielregeln (<code class="font-mono">FakeTimeProvider</code>) sowie Integrationstests gegen eine echte PostgreSQL-Instanz via Docker-Testcontainers inkl. Concurrency- &amp; Kaskaden-Prüfung.
+                                </p>
+                            </div>
+                        </div>
+                    `
+                },
+
+                'office-energy': {
+                    badge: 'AI-native PWA · Live (Private Instanz)',
+                    title: 'Office Energy – Produktivität & Gamifiziertes Lernen',
+                    body: `
+                        <p class="leading-relaxed">
+                            Entwickelt für den gemeinsamen Studien- und Büroalltag: Office Energy kombiniert gesunde Routinen am Schreibtisch (Trink- &amp; Steh-Erinnerungen, Wochenrückblick) mit einem motivierenden Pomodoro-Lernmodus inklusive Münzsystem, Partner-Gutscheinen und einem interaktiven Pastell-Garten.
+                        </p>
+
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-4">Screenshots / Mobile-Vorschau</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                ${renderPhonePreview({
+                                    title: 'Lerntag & Pomodoro',
+                                    filename: 'office-energy-1.jpg',
+                                    fallbackHtml: `
+                                        <div>
+                                            <div class="flex justify-between items-center text-emerald-400 font-semibold"><span>Office Energy</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">150 🪙</span></div>
+                                            <div class="mt-3 p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                                                <div class="text-[10px] text-slate-400">Lerntag bereit</div>
+                                                <div class="text-2xl font-mono font-bold text-white mt-1">70:00</div>
+                                                <div class="text-[9px] text-emerald-400 mt-1">Noch 2 Min. bis +10 Münzen</div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <div class="p-2 rounded-lg bg-gradient-to-r from-sky-500 to-emerald-500 text-center font-bold text-white">▶ Lerntag starten</div>
+                                            <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-[10px] text-slate-400">💧 0 / 2.000 ml · Erinnerung 15m</div>
+                                        </div>
+                                    `
+                                })}
+                                ${renderPhonePreview({
+                                    title: 'Mein Pastell-Garten',
+                                    filename: 'office-energy-2.jpg',
+                                    fallbackHtml: `
+                                        <div>
+                                            <div class="text-emerald-400 font-semibold">Mein Pastell-Garten</div>
+                                            <div class="text-[10px] text-slate-400 mt-0.5">4 / 16 Plätze · Frühlingswiese</div>
+                                            <div class="mt-3 rounded-xl h-36 bg-gradient-to-b from-rose-100/20 via-emerald-200/20 to-emerald-400/20 border border-emerald-400/20 p-3 flex flex-col justify-between">
+                                                <div class="flex justify-between text-base"><span>🌸</span><span>☀️</span></div>
+                                                <div class="flex justify-around text-base"><span>🐱</span><span>🌿</span><span>🐰</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="text-[10px] text-slate-400 text-center">Tippe auf einen Platz, um Pflanzen, Deko oder Haustiere zu platzieren.</div>
+                                    `
+                                })}
+                                ${renderPhonePreview({
+                                    title: 'Arbeitstag & Supabase-Sync',
+                                    filename: 'office-energy-3.jpg',
+                                    fallbackHtml: `
+                                        <div>
+                                            <div class="flex gap-1 text-[10px]">
+                                                <span class="flex-1 text-center py-1 rounded bg-emerald-500 text-slate-950 font-bold">Arbeitstag</span>
+                                                <span class="flex-1 text-center py-1 rounded bg-slate-800 text-slate-400">Lerntag</span>
+                                            </div>
+                                            <div class="mt-3 p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/60">
+                                                <div class="text-[10px] text-sky-400">Sitzen · Schreibtisch</div>
+                                                <div class="text-sm font-bold text-white mt-0.5">Alle 120 Min. stehen</div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <div class="p-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px]">☁️ Supabase-Sync &amp; Push aktiv</div>
+                                            <div class="p-2 rounded-lg bg-slate-800 text-center text-white font-semibold">🧍 Ich stehe jetzt</div>
+                                        </div>
+                                    `
+                                })}
+                            </div>
+                        </div>
+                    `
+                },
+
+                'couple-hub': {
+                    badge: 'AI-native PWA · Live (Private Instanz)',
+                    title: 'Couple Hub – Alltags- & Haushaltskoordination',
+                    body: `
+                        <p class="leading-relaxed">
+                            Couple Hub bündelt Kalender, Aufgaben, Einkaufsliste, Essensplanung und Haushaltsfinanzen in einer schnellen, mobil-optimierten WebApp. Die Registrierung ist bewusst geschlossen, sodass nur autorisierte Accounts über Supabase Auth zugreifen können.
+                        </p>
+
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-4">Screenshots / Mobile-Vorschau</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                ${renderPhonePreview({
+                                    title: 'Unser Kalender',
+                                    filename: 'couple-hub-1.jpg',
+                                    fallbackHtml: `
+                                        <div>
+                                            <div class="font-bold text-white">Unser Kalender</div>
+                                            <div class="flex gap-1 mt-2 text-[9px]">
+                                                <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-sky-400 to-pink-400 text-slate-950 font-bold">Alle</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Gemeinsam</span>
+                                            </div>
+                                            <div class="mt-3 p-2 rounded-xl bg-slate-900/80 border border-slate-700/60 grid grid-cols-7 gap-1 text-center text-[9px]">
+                                                <span class="text-slate-500">M</span><span class="text-slate-500">D</span><span class="text-slate-500">M</span><span class="text-slate-500">D</span><span class="text-slate-500">F</span><span class="text-slate-500">S</span><span class="text-slate-500">S</span>
+                                                <span class="py-1 rounded bg-pink-500/20 text-pink-200">7</span><span class="py-1 rounded bg-pink-500/20 text-pink-200">8</span><span class="py-1 rounded bg-pink-500/20 text-pink-200">9</span><span class="py-1 rounded bg-pink-500/20 text-pink-200">10</span><span class="py-1 rounded bg-pink-500/20 text-pink-200">11</span><span class="py-1">12</span><span class="py-1">13</span>
+                                            </div>
+                                        </div>
+                                        <div class="p-2 rounded-lg bg-gradient-to-r from-sky-400 to-pink-500 text-center font-bold text-white">+ Termin</div>
+                                    `
+                                })}
+                                ${renderPhonePreview({
+                                    title: 'Einkauf & Schnell-Auswahl',
+                                    filename: 'couple-hub-2.jpg',
+                                    fallbackHtml: `
+                                        <div>
+                                            <div class="font-bold text-white">Einkauf</div>
+                                            <div class="mt-2 p-2 rounded-lg bg-slate-900 border border-slate-700 text-[10px] text-slate-400">z. B. Hafermilch, Tomaten...</div>
+                                            <div class="mt-3 text-[9px] uppercase tracking-wider text-sky-400 font-semibold">Schnell-Auswahl</div>
+                                            <div class="mt-1.5 flex flex-wrap gap-1 text-[10px]">
+                                                <span class="px-2 py-0.5 rounded-full bg-slate-800">+ Milch</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-slate-800">+ Eier</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-slate-800">+ Brot</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-[10px] text-slate-400 text-center">Echtzeit-Sync zwischen beiden Geräten</div>
+                                    `
+                                })}
+                                ${renderPhonePreview({
+                                    title: 'Essensplan & Rezepte',
+                                    filename: 'couple-hub-3.jpg',
+                                    fallbackHtml: `
+                                        <div>
+                                            <div class="font-bold text-white">Essensplan</div>
+                                            <div class="mt-2 p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/60 space-y-1.5">
+                                                <div class="text-[10px] text-slate-400">Montag</div>
+                                                <div class="text-xs font-semibold text-white">Cannelloni Auflauf</div>
+                                                <div class="text-[9px] text-emerald-400">✓ Zutaten → Einkaufsliste</div>
+                                            </div>
+                                        </div>
+                                        <div class="p-2 rounded-lg bg-gradient-to-r from-sky-400 to-pink-500 text-center font-bold text-white">Für diesen Tag speichern</div>
+                                    `
+                                })}
+                            </div>
+                        </div>
+                    `
+                },
+
+                fruga: {
+                    badge: 'Frontend & E-Commerce · Live-Demo & Open Source',
+                    title: 'FRUGA Getränke-Liefershop',
+                    body: `
+                        <p class="leading-relaxed">
+                            Für einen lokalen Getränkemarkt in Rosenheim habe ich einen schlanken, vollständig responsiven Onlineshop mit Vanilla JavaScript, HTML5 und CSS3 entwickelt. Ziel war maximale Übersichtlichkeit, schnelle Ladezeiten und eine intuitive Bedienung für alle Altersgruppen.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="rounded-xl p-4 bg-slate-50 dark:bg-aurora-card border border-slate-200 dark:border-slate-800">
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-2">Technische Umsetzung</h4>
+                                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                    <li>• Dynamisches Produkt-Rendering aus JSON via <code class="font-mono">Fetch API</code></li>
+                                    <li>• Persistenter Warenkorb über <code class="font-mono">LocalStorage</code> inkl. Pfandberechnung</li>
+                                    <li>• Echtzeit-Suche, Kategorien &amp; Produktvarianten</li>
+                                    <li>• Backend-Anbindung für automatische Bestellbestätigungen per E-Mail</li>
+                                </ul>
+                            </div>
+                            <div class="rounded-xl p-4 bg-slate-50 dark:bg-aurora-card border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white mb-2">Direkt ansehen</h4>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300">
+                                        Der Quellcode ist öffentlich auf GitHub einsehbar, und der aktuelle Stand läuft direkt als Live-Demo über GitHub Pages.
+                                    </p>
+                                </div>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <a href="https://benjamin-ivancicevic.github.io/FRUGA-Webshop/index.html" target="_blank" rel="noopener noreferrer"
+                                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-white hover:bg-sky-400 transition-colors">
+                                        Live-Demo öffnen
+                                    </a>
+                                    <a href="https://github.com/benjamin-ivancicevic/FRUGA-Webshop" target="_blank" rel="noopener noreferrer"
+                                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-aurora-surface text-slate-800 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-800 transition-colors">
+                                        GitHub Repository
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            // 6. Modal Open / Close Logic
+            const modal = document.getElementById('projectModal');
+            const modalBadge = document.getElementById('modalBadge');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function openModal(key) {
+                const data = modalData[key];
+                if (!data) return;
+                modalBadge.textContent = data.badge;
+                modalTitle.textContent = data.title;
+                modalBody.innerHTML = data.body;
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => openModal(btn.getAttribute('data-modal')));
+            });
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            });
+        })();
+    </script>
+</body>
+</html>
